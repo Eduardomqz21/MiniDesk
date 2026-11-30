@@ -13,7 +13,7 @@
     <Product>MiniDesk</Product>
     <Company>MiniDesk</Company>
     <Description>MiniDesk desktop agent: USB-only desk panel for Windows.</Description>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
   </PropertyGroup>
 
