@@ -324,7 +324,7 @@ public sealed class MqttConnection(ConfigStore config, ILogger<MqttConnection> l
         => System.Text.Json.JsonSerializer.Serialize(new { c.Host, c.Port, c.Transport, c.WebSocketPath, c.Tls, c.Username, ClientId = ClientIdOf(c) });
 
     /// <summary>The client id the connection uses: the one set, or one made from this computer's name.</summary>
-    private static string ClientIdOf(MqttConfig cfg) => cfg.ClientId ?? "phonebox-" + Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(Environment.MachineName)))[..8].ToLowerInvariant();
+    private static string ClientIdOf(MqttConfig cfg) => cfg.ClientId ?? "minidesk-" + Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(Environment.MachineName)))[..8].ToLowerInvariant();
 
     /// <summary>Settings › Test connection: connects once with these settings, then disconnects. Its client id differs from the real connection's, so the broker does not drop that one.</summary>
     public static async Task<MqttTestResult> TestAsync(MqttConfig cfg, CancellationToken ct)

@@ -392,7 +392,7 @@
     {
       "id": "terminal",
       "label": "Terminal",
-      "icon": "",
+      "icon": "⌨️",
       "color": "#4b5563",
       "cmd": "wt.exe",
       "toggle": false
@@ -400,7 +400,7 @@
     {
       "id": "explorer",
       "label": "Archivos",
-      "icon": "",
+      "icon": "📁",
       "color": "#e5b84b",
       "cmd": "explorer.exe",
       "toggle": false
@@ -408,7 +408,7 @@
     {
       "id": "browser",
       "label": "Navegador",
-      "icon": "",
+      "icon": "🌐",
       "color": "#2f80ed",
       "cmd": "msedge.exe",
       "toggle": false
@@ -416,7 +416,7 @@
     {
       "id": "notepad",
       "label": "Notas",
-      "icon": "",
+      "icon": "📝",
       "color": "#38bdf8",
       "cmd": "notepad.exe",
       "toggle": false
@@ -424,7 +424,7 @@
     {
       "id": "spotify",
       "label": "Spotify",
-      "icon": "",
+      "icon": "🎧",
       "color": "#1db954",
       "cmd": "spotify:",
       "toggle": false
@@ -432,7 +432,7 @@
     {
       "id": "calc",
       "label": "Calculadora",
-      "icon": "",
+      "icon": "🧮",
       "color": "#64748b",
       "cmd": "calc.exe",
       "toggle": false
@@ -440,7 +440,7 @@
     {
       "id": "settings",
       "label": "Ajustes",
-      "icon": "",
+      "icon": "⚙️",
       "color": "#94a3b8",
       "cmd": "ms-settings:",
       "toggle": false
@@ -448,7 +448,7 @@
     {
       "id": "snip",
       "label": "Captura",
-      "icon": "",
+      "icon": "✂️",
       "color": "#14b8a6",
       "cmd": "ms-screenclip:",
       "toggle": false
@@ -456,7 +456,7 @@
     {
       "id": "taskmgr",
       "label": "Monitor",
-      "icon": "",
+      "icon": "📊",
       "color": "#22c55e",
       "cmd": "taskmgr.exe",
       "toggle": false
@@ -464,7 +464,7 @@
     {
       "id": "mute",
       "label": "Silenciar",
-      "icon": "",
+      "icon": "🔇",
       "color": "#f59e0b",
       "cmd": "builtin:mute",
       "toggle": true
@@ -472,7 +472,7 @@
     {
       "id": "monitoroff",
       "label": "Apagar pantalla",
-      "icon": "",
+      "icon": "🌙",
       "color": "#6366f1",
       "cmd": "builtin:monitor-off",
       "toggle": false
@@ -480,7 +480,7 @@
     {
       "id": "lock",
       "label": "Bloquear PC",
-      "icon": "",
+      "icon": "🔒",
       "color": "#ef4444",
       "cmd": "builtin:lock",
       "toggle": false

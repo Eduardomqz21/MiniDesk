@@ -172,10 +172,10 @@ if (portProblem is "in-use" or "reserved")
     // access denied with no listener: a range Windows keeps for itself (with one: a program holding the port exclusively)
     var reserved = portProblem == "reserved" && program is null;
     if (reserved)
-        app.Logger.LogCritical("PhoneBox can't start: port {Port} is reserved by the system{Hint}", Port, OperatingSystem.IsWindows()
+        app.Logger.LogCritical("MiniDesk can't start: port {Port} is reserved by the system{Hint}", Port, OperatingSystem.IsWindows()
             ? "; `netsh interface ipv4 show excludedportrange protocol=tcp` lists the ports Windows reserves, and restarting the computer usually frees it" : "");
     else
-        app.Logger.LogCritical("PhoneBox can't start: port {Port} is used by {Program}. Close that program and start PhoneBox again",
+        app.Logger.LogCritical("MiniDesk can't start: port {Port} is used by {Program}. Close that program and start MiniDesk again",
             Port, program ?? "another program");
     Tray.ShowPortProblem(configStore, Port, program, reserved);
     // Started by hand: the message says it, and the agent stops. Under systemd or launchd it is meant to come up by itself
@@ -252,7 +252,7 @@ app.MapPost("/api/controls/spotify/disconnect", async (SpotifyControl spotify, C
 app.MapGet("/api/controls/spotify/callback", async (string? state, string? code, SpotifyControl spotify, CancellationToken ct) =>
 {
     try { return state is not null && code is not null && await spotify.Complete(state, code, ct)
-        ? Results.Text("Spotify connected. Return to PhoneBox settings; this tab can be closed.", "text/plain")
+        ? Results.Text("Spotify connected. Return to MiniDesk settings; this tab can be closed.", "text/plain")
         : Results.BadRequest("Spotify sign-in expired or was refused. Start again from desktop settings."); }
     catch { return Results.BadRequest("Spotify sign-in failed. Start again from desktop settings."); }
 });
@@ -354,7 +354,7 @@ app.MapPost("/api/pair/start", (ConfigStore cfg, PairingCodes codes) =>
     var hosts = Lan.Addresses();
     var fingerprint = Lan.Fingerprint(lanCert);
     var link = PairingCodes.Link(Environment.MachineName, fingerprint, lanCfg.Port, hosts, code);
-    var apk = $"https://github.com/ersinkoc/phonebox/releases/download/v{AppPaths.Version}/PhoneBox-{AppPaths.Version}.apk";
+    var apk = $"https://github.com/Eduardomqz21/MiniDesk/releases/download/v{AppPaths.Version}/MiniDesk.apk";
     return Results.Json(new
     {
         enabled = true,
@@ -1376,7 +1376,7 @@ app.MapDelete("/api/settings/shortcut-icon", (string id, HttpRequest req, Config
 });
 
 app.Lifetime.ApplicationStarted.Register(() =>
-    app.Logger.LogInformation("PhoneBox agent {Version} ready on http://127.0.0.1:{Port}, phone USB port {UsbPort} (config: {Path})",
+    app.Logger.LogInformation("MiniDesk agent {Version} ready on http://127.0.0.1:{Port}, phone USB port {UsbPort} (config: {Path})",
         AppPaths.Version, Port, usb.Port, configPath));
 if (lanPortProblem is not null)
     app.Lifetime.ApplicationStarted.Register(() => app.Logger.LogWarning(
