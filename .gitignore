@@ -1,0 +1,45 @@
+# .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# Android / Gradle
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+android/.kotlin/
+*.iml
+
+# Signing keys & secrets
+*.jks
+*.keystore
+*.p12
+*.pem
+.env
+.env.*
+
+# Build artifacts & compiled binaries
+dist/
+*.apk
+*.exe
+*.msi
+
+# Personal local backups & runtime config
+my-config/
+.config/
+.local/
+config.json
+config.json.bak
+config.backup.json
+data.json
+spotify.json
+*.spotify.json
+
+# OS & logs
+Thumbs.db
+.DS_Store
+*.log

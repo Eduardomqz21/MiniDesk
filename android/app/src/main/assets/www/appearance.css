@@ -1,0 +1,224 @@
+/* Opt-in overrides only: old layouts retain their exact widget-specific styling. */
+.w.has-widget-radius { border-radius: var(--widget-radius) !important; }
+.w.has-widget-padding { padding: var(--widget-padding) !important; }
+.w.has-widget-font,
+.w.has-widget-font :is(button, input, textarea, select, .cmd-o, .cmd-o.big, .qt-mark) {
+  font-family: var(--widget-font) !important;
+}
+.w.has-widget-font-scale {
+  font-size: calc(1rem * var(--widget-font-scale, 1));
+}
+.w[data-widget-border="false"] { border: 0 !important; }
+.w[data-widget-border="true"] { border: 1px solid var(--line) !important; }
+.w[data-widget-shadow="false"] { box-shadow: none !important; }
+.w[data-widget-shadow="true"] { box-shadow: 0 5px 16px rgba(0,0,0,.28) !important; }
+.w:is([data-widget-surface="cards"],[data-widget-surface="seamless"]) { background: var(--card); }
+.w[data-widget-surface="flat"] {
+  background: #15191f;
+  background: color-mix(in srgb, var(--bg) 94%, var(--text));
+  background-image: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.w[data-widget-surface="borderless"] { background: transparent !important; background-image: none !important; }
+/* Glass: a translucent card with a light rim, a top sheen and depth. Live backdrop blur stays off: on a Helio P35 a
+   page swipe took 93 ms per frame with blur(14px) and 15 ms without it. Widgets keep their own look when it carries
+   meaning (Note, Image, the Discord bar) or when they are transparent by design: a transparent Custom HTML, and
+   Shortcuts, Processes and AI quotas, whose keys, rows and cards get the glass instead. */
+.w.card[data-widget-surface="glass"]:not(.w-shortcuts, .w-processes, .w-quotas, .w-note, .w-image, .w-discord-bar, .bare-html) {
+  background: linear-gradient(150deg, rgba(255, 255, 255, .14), rgba(15, 23, 42, .42) 52%, rgba(255, 255, 255, .07));
+  border: 1px solid rgba(255, 255, 255, .24);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .40), inset 0 1px 0 rgba(255, 255, 255, .36), inset 0 -1px 0 rgba(255, 255, 255, .06);
+  isolation: isolate;
+}
+.w.card[data-widget-surface="glass"]:not(.w-shortcuts, .w-processes, .w-quotas, .w-note, .w-image, .w-discord-bar, .bare-html)::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(165deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 36%);
+}
+.w[data-widget-surface="glass"] .key {
+  background: linear-gradient(150deg, color-mix(in srgb, var(--k) 36%, rgba(255, 255, 255, .14)), rgba(10, 15, 28, .44));
+  border: 1px solid color-mix(in srgb, var(--k) 52%, rgba(255, 255, 255, .28));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .30);
+  transition: transform 80ms cubic-bezier(.22, 1, .36, 1), opacity 80ms ease;
+}
+.w[data-widget-surface="glass"] .key:active {
+  transform: scale(.94);
+  filter: none;
+  opacity: .86;
+  border-color: color-mix(in srgb, var(--k) 88%, white);
+}
+.w[data-widget-surface="glass"] .key.ok {
+  border-color: #34d399;
+}
+.w[data-widget-surface="glass"] .key.toggle.on {
+  background: linear-gradient(150deg, color-mix(in srgb, var(--k) 58%, rgba(255, 255, 255, .18)), color-mix(in srgb, var(--k) 22%, rgba(10, 15, 28, .5)));
+  border-color: color-mix(in srgb, var(--k) 85%, white);
+}
+.w[data-widget-surface="glass"] :is(.proc, .q-card) {
+  background: linear-gradient(145deg, rgba(255, 255, 255, .14), rgba(15, 23, 42, .38));
+  border-color: rgba(255, 255, 255, .22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .26);
+}
+.w[data-widget-surface="glass"] .deck-button {
+  background: linear-gradient(155deg, rgba(255, 255, 255, .14), rgba(15, 23, 42, .38));
+  border-color: rgba(255, 255, 255, .22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24);
+  transition: transform .15s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.w[data-widget-surface="glass"] .deck-button.selected,
+.w[data-widget-surface="glass"] .deck-button[aria-pressed="true"] {
+  background: linear-gradient(150deg, color-mix(in srgb, var(--accent, #22d3ee) 42%, rgba(255, 255, 255, .16)), color-mix(in srgb, var(--accent, #22d3ee) 18%, rgba(10, 15, 28, .5)));
+  border-color: color-mix(in srgb, var(--accent, #22d3ee) 85%, white);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--accent, #22d3ee) 50%, transparent), inset 0 1px 0 rgba(255, 255, 255, .42);
+}
+.w[data-widget-surface="glass"] .deck-button:active { transform: scale(.95); }
+/* an explicit shadow: false clears all of the glass box-shadow, the inset sheen included, as it does on the widget
+   itself (above); the key's status ring is drawn by .key::after and stays */
+.w[data-widget-surface="glass"][data-widget-shadow="false"] :is(.key, .proc, .q-card) { box-shadow: none; }
+/* MiniDesk single shared backdrop layer (replaces 10 duplicate per-page ::before layers -> huge GPU savings!) */
+body:not(.has-wallpaper) {
+  background:
+    radial-gradient(48% 58% at 10% 15%, rgba(34, 211, 238, .44), transparent 68%),
+    radial-gradient(44% 54% at 90% 18%, rgba(129, 140, 248, .44), transparent 68%),
+    radial-gradient(50% 60% at 74% 92%, rgba(52, 211, 153, .38), transparent 70%),
+    radial-gradient(42% 52% at 16% 88%, rgba(244, 114, 182, .30), transparent 70%),
+    #050814 !important;
+}
+#mdArtBg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: transparent;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity .85s ease;
+}
+#mdArtBg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(50% 60% at 15% 18%, rgba(var(--ambient, 34, 211, 238), .28), transparent 72%),
+    radial-gradient(48% 58% at 86% 82%, rgba(var(--ambient2, 129, 140, 248), .26), transparent 72%),
+    radial-gradient(circle at 50% 45%, rgba(5, 8, 20, .34), rgba(5, 8, 20, .74) 85%);
+}
+body.has-art #mdArtBg { opacity: 1; }
+/* Per-page ::before disabled: single fixed background above avoids 10x GPU overdraw during carousel swipes */
+.page.has-glass::before { display: none !important; }
+/* Ensure #pager sits cleanly above the dynamic #mdArtBg layer */
+#pager { position: relative; z-index: 1; }
+.page.page-clone { pointer-events: none; }
+/* Glowing active dot in the navigation bar */
+#dots i.on {
+  background: color-mix(in srgb, var(--accent, #22d3ee) 70%, white);
+  box-shadow: 0 0 10px var(--accent, #22d3ee), 0 0 4px rgba(255, 255, 255, .7);
+}
+/* Auto-hiding translucent Glass tab bar (pageBar: "auto") */
+body.md-autohide-bar #dots {
+  transition: opacity .28s ease, transform .28s cubic-bezier(.2, .8, .2, 1);
+}
+body.md-autohide-bar #dots:not(.pagebar) {
+  opacity: 0;
+  transform: translate(-50%, 6px);
+  height: 28px;
+}
+body.md-autohide-bar #dots.pagebar {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  background: linear-gradient(155deg, rgba(20, 29, 50, .88), rgba(8, 12, 24, .88)) !important;
+  border: 1px solid rgba(255, 255, 255, .22) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .3) !important;
+}
+body.md-autohide-bar #dots.pagebar .dot.on {
+  background: color-mix(in srgb, var(--accent, #22d3ee) 28%, transparent) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent, #22d3ee) 70%, white), 0 0 14px color-mix(in srgb, var(--accent, #22d3ee) 40%, transparent);
+}
+/* MiniDesk luminous glass notifications (#toast) — hardware-composited slide+fade */
+.toast {
+  --tc: var(--accent, #22d3ee);
+  background: linear-gradient(155deg, rgba(20, 29, 50, .94), rgba(8, 12, 24, .94)) !important;
+  border: 1.5px solid color-mix(in srgb, var(--tc) 78%, rgba(255, 255, 255, .28)) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .5), 0 0 14px color-mix(in srgb, var(--tc) 42%, transparent) !important;
+  border-radius: 999px !important;
+  padding: 9px 18px !important;
+  will-change: transform, opacity;
+  transition: transform .22s cubic-bezier(.22, 1, .36, 1), opacity .22s ease !important;
+}
+.toast.ok { --tc: #34d399; }
+.toast.warn { --tc: #fbbf24; }
+.toast.err { --tc: #fb7185; }
+/* MiniDesk perimeter edge-light pulse: pure 4-edge linear gradients + GPU opacity (silky 60fps, zero blurred box-shadow raster!) */
+@keyframes mdEdgePulse {
+  0%   { opacity: 0; }
+  14%  { opacity: 1; }
+  44%  { opacity: .38; }
+  68%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+#mdEdgeGlow {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  pointer-events: none;
+  opacity: 0;
+  border: 2.5px solid color-mix(in srgb, var(--md-glow, #22d3ee) 88%, white);
+  background-image:
+    linear-gradient(to bottom, color-mix(in srgb, var(--md-glow, #22d3ee) 55%, transparent), transparent 34px),
+    linear-gradient(to top,    color-mix(in srgb, var(--md-glow, #22d3ee) 55%, transparent), transparent 34px),
+    linear-gradient(to right,  color-mix(in srgb, var(--md-glow, #22d3ee) 55%, transparent), transparent 34px),
+    linear-gradient(to left,   color-mix(in srgb, var(--md-glow, #22d3ee) 55%, transparent), transparent 34px);
+  transform: translateZ(0);
+  will-change: opacity;
+  contain: strict;
+  transition: opacity .26s ease-out;
+}
+#mdEdgeGlow.on {
+  opacity: .96;
+  transition: opacity .07s ease-out;
+}
+#mdEdgeGlow.pulse {
+  animation: mdEdgePulse 2.3s cubic-bezier(.4, 0, .2, 1) forwards;
+}
+/* MiniDesk Notifications Glass Hub */
+.md-ib-head { display: inline-flex; align-items: center; gap: 8px; }
+.md-ib-count {
+  font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+  background: color-mix(in srgb, var(--accent, #22d3ee) 25%, rgba(255, 255, 255, .1));
+  border: 1px solid color-mix(in srgb, var(--accent, #22d3ee) 55%, rgba(255, 255, 255, .2));
+  color: #f8fafc;
+}
+.md-ib-actions { display: inline-flex; gap: 6px; align-items: center; }
+.md-inbox { display: flex; flex-direction: column; gap: 8px; overflow-y: auto; flex: 1; min-height: 0; padding-right: 2px; }
+.md-ib-card {
+  position: relative;
+  padding: 9px 12px 9px 14px !important;
+  border-radius: 13px !important;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--lc, #22d3ee) 18%, rgba(255, 255, 255, .10)), rgba(10, 15, 28, .48)) !important;
+  border: 1px solid color-mix(in srgb, var(--lc, #22d3ee) 38%, rgba(255, 255, 255, .16)) !important;
+  border-left: 3.5px solid var(--lc, #22d3ee) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .22) !important;
+}
+.md-ib-meta { display: flex; align-items: center; gap: 7px; margin-bottom: 3px; }
+.md-ib-app {
+  font-size: 11px; font-weight: 700; letter-spacing: .02em; padding: 1px 8px; border-radius: 999px;
+  background: color-mix(in srgb, var(--lc, #22d3ee) 26%, rgba(0, 0, 0, .35));
+  border: 1px solid color-mix(in srgb, var(--lc, #22d3ee) 65%, white);
+  color: #f8fafc;
+}
+.md-ib-src {
+  font-size: 10px; font-weight: 600; opacity: .75; padding: 1px 6px; border-radius: 6px;
+  background: rgba(255, 255, 255, .09);
+}
+.md-ib-time { margin-left: auto; font-size: 11px; opacity: .65; }
+.md-ib-title { font-size: 13px; font-weight: 650; color: #f8fafc; margin-bottom: 2px; }
+@media (prefers-reduced-motion: reduce) { .w[data-widget-surface="glass"] .key { transition: none; } }
+/* Keep control surfaces consistent without changing signal meters or round dials. */
+.w.has-widget-radius :is(.deck-channel,.deck-button,.deck-hold,.radio-card,.chip-btn,.sc) {
+  border-radius: min(var(--widget-radius), 12px);
+}
+.w[data-widget-surface="flat"] :is(.deck-channel,.deck-button,.deck-hold,.radio-card,.sc) {
+  background-image: none;
+  box-shadow: none;
+}
